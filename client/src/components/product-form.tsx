@@ -135,7 +135,7 @@ export default function ProductForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Category</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} defaultValue={field.value || undefined}>
                       <FormControl>
                         <SelectTrigger data-testid="select-category">
                           <SelectValue placeholder="Select Category" />
@@ -243,7 +243,7 @@ export default function ProductForm() {
                   <FormItem>
                     <FormLabel>Digital File URL</FormLabel>
                     <FormControl>
-                      <Input placeholder="https://example.com/file.pdf" {...field} data-testid="input-digital-url" />
+                      <Input placeholder="https://example.com/file.pdf" {...field} value={field.value || ""} data-testid="input-digital-url" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

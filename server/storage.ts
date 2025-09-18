@@ -73,7 +73,11 @@ export class MemStorage implements IStorage {
 
   async createCategory(insertCategory: InsertCategory): Promise<Category> {
     const id = randomUUID();
-    const category: Category = { ...insertCategory, id };
+    const category: Category = { 
+      ...insertCategory, 
+      id,
+      description: insertCategory.description ?? null
+    };
     this.categories.set(id, category);
     return category;
   }
@@ -107,6 +111,12 @@ export class MemStorage implements IStorage {
     const product: Product = {
       ...insertProduct,
       id,
+      type: insertProduct.type ?? "physical",
+      images: insertProduct.images ?? [],
+      categoryId: insertProduct.categoryId ?? null,
+      stockQuantity: insertProduct.stockQuantity ?? null,
+      digitalFileUrl: insertProduct.digitalFileUrl ?? null,
+      isActive: insertProduct.isActive ?? true,
       createdAt: new Date()
     };
     this.products.set(id, product);
@@ -139,13 +149,17 @@ export class MemStorage implements IStorage {
 
     if (existingItem) {
       // Update quantity
-      existingItem.quantity += insertCartItem.quantity;
+      existingItem.quantity += insertCartItem.quantity ?? 1;
       this.cartItems.set(existingItem.id, existingItem);
       return existingItem;
     }
 
     const id = randomUUID();
-    const cartItem: CartItem = { ...insertCartItem, id };
+    const cartItem: CartItem = { 
+      ...insertCartItem, 
+      id,
+      quantity: insertCartItem.quantity ?? 1
+    };
     this.cartItems.set(id, cartItem);
     return cartItem;
   }
@@ -164,7 +178,7 @@ export class MemStorage implements IStorage {
   }
 
   async clearCart(sessionId: string): Promise<void> {
-    for (const [id, item] of this.cartItems) {
+    for (const [id, item] of this.cartItems.entries()) {
       if (item.sessionId === sessionId) {
         this.cartItems.delete(id);
       }
@@ -177,6 +191,9 @@ export class MemStorage implements IStorage {
     const order: Order = {
       ...insertOrder,
       id,
+      status: insertOrder.status ?? "pending",
+      customerEmail: insertOrder.customerEmail ?? null,
+      stripePaymentIntentId: insertOrder.stripePaymentIntentId ?? null,
       createdAt: new Date()
     };
     this.orders.set(id, order);

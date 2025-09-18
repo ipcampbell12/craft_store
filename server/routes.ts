@@ -134,7 +134,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Cart functionality
   app.get("/api/cart", async (req, res) => {
     try {
-      const sessionId = req.sessionID || 'anonymous';
+      const sessionId = (req as any).sessionID || req.headers['x-session-id'] as string || 'anonymous';
       const cartItems = await storage.getCartItems(sessionId);
       
       // Get full product details for cart items
@@ -153,7 +153,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/cart", async (req, res) => {
     try {
-      const sessionId = req.sessionID || 'anonymous';
+      const sessionId = (req as any).sessionID || req.headers['x-session-id'] as string || 'anonymous';
       const cartItemData = insertCartItemSchema.parse({
         ...req.body,
         sessionId
@@ -220,7 +220,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/payment-success", async (req, res) => {
     try {
       const { paymentIntentId, customerEmail } = req.body;
-      const sessionId = req.sessionID || 'anonymous';
+      const sessionId = (req as any).sessionID || req.headers['x-session-id'] as string || 'anonymous';
       
       // Get cart items
       const cartItems = await storage.getCartItems(sessionId);
