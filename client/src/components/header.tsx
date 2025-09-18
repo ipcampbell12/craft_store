@@ -5,14 +5,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useQuery } from "@tanstack/react-query";
 import type { CartItemWithProduct } from "@/lib/types";
+import type { User as UserType } from "@shared/schema";
 
 interface HeaderProps {
   onCartOpen: () => void;
   onAdminToggle: () => void;
   isAdminView: boolean;
+  user?: UserType;
 }
 
-export default function Header({ onCartOpen, onAdminToggle, isAdminView }: HeaderProps) {
+export default function Header({ onCartOpen, onAdminToggle, isAdminView, user }: HeaderProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [location, setLocation] = useLocation();
 
