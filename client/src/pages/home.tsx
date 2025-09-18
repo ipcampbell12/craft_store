@@ -67,7 +67,14 @@ export default function Home() {
               <p className="text-xl text-muted-foreground mb-8" data-testid="text-hero-subtitle">
                 From handcrafted jewelry to stunning artwork, find one-of-a-kind pieces made with love
               </p>
-              <Button size="lg" data-testid="button-explore">
+              <Button 
+                size="lg" 
+                data-testid="button-explore"
+                onClick={() => {
+                  const productsSection = document.querySelector('[data-testid="text-products-title"]');
+                  productsSection?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
                 Explore Collection
               </Button>
             </div>
